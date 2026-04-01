@@ -1,11 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EMI Pronunciation Coach</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
@@ -24,11 +29,13 @@
       text-align: center;
       padding: 30px 0 20px;
     }
+
     header h1 {
       font-size: 2rem;
       color: #7ec8e3;
       letter-spacing: 1px;
     }
+
     header p {
       color: #aaa;
       margin-top: 6px;
@@ -36,8 +43,8 @@
     }
 
     .card {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 16px;
       padding: 24px;
       margin-bottom: 20px;
@@ -55,8 +62,8 @@
 
     textarea {
       width: 100%;
-      background: rgba(0,0,0,0.3);
-      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 10px;
       color: #e0e0e0;
       font-size: 1rem;
@@ -65,7 +72,11 @@
       min-height: 90px;
       font-family: inherit;
     }
-    textarea:focus { outline: 2px solid #7ec8e3; border-color: transparent; }
+
+    textarea:focus {
+      outline: 2px solid #7ec8e3;
+      border-color: transparent;
+    }
 
     .btn-row {
       display: flex;
@@ -83,29 +94,73 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    button:hover { transform: translateY(-1px); opacity: 0.9; }
-    button:active { transform: translateY(0); }
-    button:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 
-    .btn-primary { background: #7ec8e3; color: #0f3460; }
-    .btn-success { background: #4caf82; color: #fff; }
-    .btn-danger  { background: #e05c5c; color: #fff; }
-    .btn-neutral { background: rgba(255,255,255,0.15); color: #e0e0e0; }
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.9;
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: #7ec8e3;
+      color: #0f3460;
+    }
+
+    .btn-success {
+      background: #4caf82;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: #e05c5c;
+      color: #fff;
+    }
+
+    .btn-neutral {
+      background: rgba(255, 255, 255, 0.15);
+      color: #e0e0e0;
+    }
+
+    .btn-accent {
+      background: #a78bfa;
+      color: #1a1a2e;
+    }
 
     #sentenceDisplay {
       font-size: 1.25rem;
       line-height: 1.9;
       letter-spacing: 0.3px;
       padding: 16px;
-      background: rgba(0,0,0,0.25);
+      background: rgba(0, 0, 0, 0.25);
       border-radius: 10px;
       min-height: 60px;
     }
 
-    .word { display: inline; }
-    .word-ok   { color: #66d9a0; }
-    .word-bad  { color: #ff6b6b; text-decoration: underline wavy #ff6b6b; }
-    .word-neutral { color: #e0e0e0; }
+    .word {
+      display: inline;
+    }
+
+    .word-ok {
+      color: #66d9a0;
+    }
+
+    .word-bad {
+      color: #ff6b6b;
+      text-decoration: underline wavy #ff6b6b;
+    }
+
+    .word-neutral {
+      color: #e0e0e0;
+    }
 
     #status-bar {
       display: flex;
@@ -113,28 +168,51 @@
       gap: 10px;
       padding: 10px 16px;
       border-radius: 10px;
-      background: rgba(0,0,0,0.25);
+      background: rgba(0, 0, 0, 0.25);
       font-size: 0.9rem;
       color: #bbb;
       min-height: 44px;
     }
 
     .dot {
-      width: 12px; height: 12px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: #555;
       flex-shrink: 0;
     }
-    .dot.listening { background: #e05c5c; animation: pulse 1s infinite; }
-    .dot.speaking  { background: #7ec8e3; animation: pulse 1s infinite; }
-    .dot.ready     { background: #4caf82; }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.5; transform: scale(1.3); }
+    .dot.listening {
+      background: #e05c5c;
+      animation: pulse 1s infinite;
     }
 
-    #feedback-section { display: none; }
+    .dot.speaking {
+      background: #7ec8e3;
+      animation: pulse 1s infinite;
+    }
+
+    .dot.ready {
+      background: #4caf82;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.3);
+      }
+    }
+
+    #feedback-section {
+      display: none;
+    }
 
     .feedback-header {
       font-size: 1rem;
@@ -145,10 +223,11 @@
     #score-bar {
       height: 10px;
       border-radius: 5px;
-      background: rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.1);
       margin-bottom: 16px;
       overflow: hidden;
     }
+
     #score-fill {
       height: 100%;
       border-radius: 5px;
@@ -161,24 +240,41 @@
       border-collapse: collapse;
       font-size: 0.92rem;
     }
+
     .ipa-table th {
       text-align: left;
       padding: 8px 12px;
       color: #7ec8e3;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
+
     .ipa-table td {
       padding: 8px 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       vertical-align: top;
     }
-    .ipa-table tr:last-child td { border-bottom: none; }
-    .ipa { color: #f0b429; font-style: italic; }
-    .phonetic { color: #66d9a0; font-weight: 600; }
-    .tip { color: #bbb; font-size: 0.85rem; }
+
+    .ipa-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ipa {
+      color: #f0b429;
+      font-style: italic;
+    }
+
+    .phonetic {
+      color: #66d9a0;
+      font-weight: 600;
+    }
+
+    .tip {
+      color: #bbb;
+      font-size: 0.85rem;
+    }
 
     #transcript-box {
-      background: rgba(0,0,0,0.25);
+      background: rgba(0, 0, 0, 0.25);
       border-radius: 10px;
       padding: 12px 16px;
       font-size: 1rem;
@@ -192,7 +288,10 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
+
     .sentence-counter {
       font-size: 0.9rem;
       color: #aaa;
@@ -205,7 +304,12 @@
       color: #aaa;
       margin-bottom: 10px;
     }
-    .legend span { display: flex; align-items: center; gap: 5px; }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
 
     .alert {
       padding: 12px 16px;
@@ -213,381 +317,733 @@
       font-size: 0.9rem;
       margin-top: 12px;
     }
-    .alert-warn { background: rgba(240,180,41,0.15); border: 1px solid rgba(240,180,41,0.3); color: #f0b429; }
-    .alert-info { background: rgba(126,200,227,0.1); border: 1px solid rgba(126,200,227,0.25); color: #7ec8e3; }
+
+    .alert-warn {
+      background: rgba(240, 180, 41, 0.15);
+      border: 1px solid rgba(240, 180, 41, 0.3);
+      color: #f0b429;
+    }
+
+    .alert-info {
+      background: rgba(126, 200, 227, 0.1);
+      border: 1px solid rgba(126, 200, 227, 0.25);
+      color: #7ec8e3;
+    }
 
     select {
-      background: rgba(0,0,0,0.3);
-      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 8px;
       color: #e0e0e0;
       padding: 6px 10px;
       font-size: 0.9rem;
     }
-    select:focus { outline: 2px solid #7ec8e3; }
 
-    label { font-size: 0.9rem; color: #aaa; margin-right: 6px; }
+    select:focus {
+      outline: 2px solid #7ec8e3;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: #aaa;
+      margin-right: 6px;
+    }
+
+    /* ── Next-sentence bank panel ── */
+    #bank-panel {
+      background: rgba(167, 139, 250, 0.08);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-top: 14px;
+    }
+
+    #bank-panel h3 {
+      font-size: 0.95rem;
+      color: #a78bfa;
+      margin-bottom: 10px;
+    }
+
+    .bank-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #bankCounter {
+      font-size: 0.82rem;
+      color: #aaa;
+      margin-left: auto;
+    }
 
     @media (max-width: 560px) {
-      header h1 { font-size: 1.5rem; }
-      #sentenceDisplay { font-size: 1.05rem; }
+      header h1 {
+        font-size: 1.5rem;
+      }
+
+      #sentenceDisplay {
+        font-size: 1.05rem;
+      }
     }
   </style>
 </head>
+
 <body>
-<div class="container">
+  <div class="container">
 
-  <header>
-    <h1>🎓 EMI Pronunciation Coach</h1>
-    <p>Practice academic English pronunciation with real-time AI feedback</p>
-  </header>
+    <header>
+      <h1>🎓 EMI Pronunciation Coach</h1>
+      <p>Practice academic English pronunciation with real-time AI feedback</p>
+    </header>
 
-  <!-- Step 1: Input -->
-  <div class="card" id="input-card">
-    <h2>📄 Step 1 — Enter Your Practice Text</h2>
-    <textarea id="inputText" placeholder="Paste your academic text here…&#10;&#10;Example: This guide covers the most common and useful docker compose commands.">This guide covers the most common and useful docker compose commands.</textarea>
-    <div class="btn-row">
-      <button class="btn-primary" onclick="loadText()">▶ Start Practice</button>
-      <button class="btn-neutral" onclick="clearAll()">✕ Clear</button>
-    </div>
-  </div>
-
-  <!-- Step 2: Practice -->
-  <div class="card" id="practice-card" style="display:none">
-    <h2>🎯 Step 2 — Practice Sentence by Sentence</h2>
-
-    <div class="progress-row">
-      <span class="sentence-counter" id="sentenceCounter">Sentence 1 of 1</span>
-      <div>
-        <label>Voice:</label>
-        <select id="voiceSelect"></select>
+    <!-- Step 1: Input -->
+    <div class="card" id="input-card">
+      <h2>📄 Step 1 — Enter Your Practice Text</h2>
+      <textarea id="inputText"
+        placeholder="Paste your academic text here…&#10;&#10;Example: This guide covers the most common and useful docker compose commands.">This guide covers the most common and useful docker compose commands.</textarea>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="loadText()">▶ Start Practice</button>
+        <button class="btn-neutral" onclick="clearAll()">✕ Clear</button>
       </div>
     </div>
 
-    <div id="sentenceDisplay">—</div>
+    <!-- Step 2: Practice -->
+    <div class="card" id="practice-card" style="display:none">
+      <h2>🎯 Step 2 — Practice Sentence by Sentence</h2>
 
-    <div class="legend" style="margin-top:12px">
-      <span><span style="color:#66d9a0">●</span> Correct</span>
-      <span><span style="color:#ff6b6b">●</span> Needs work</span>
-      <span><span style="color:#e0e0e0">●</span> Not yet checked</span>
+      <div class="progress-row">
+        <span class="sentence-counter" id="sentenceCounter">Sentence 1 of 1</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <label>Voice:</label>
+          <select id="voiceSelect"></select>
+        </div>
+      </div>
+
+      <div id="sentenceDisplay">—</div>
+
+      <div class="legend" style="margin-top:12px">
+        <span><span style="color:#66d9a0">●</span> Correct</span>
+        <span><span style="color:#ff6b6b">●</span> Needs work</span>
+        <span><span style="color:#e0e0e0">●</span> Not yet checked</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="btnSpeak" onclick="speakSentence()">🔊 Hear Sentence</button>
+        <button class="btn-success" id="btnListen" onclick="startListening()">🎙️ Start Speaking</button>
+        <button class="btn-danger" id="btnStop" onclick="stopListening()" style="display:none">⏹ Stop</button>
+        <button class="btn-neutral" id="btnNext" onclick="nextSentence()" style="display:none">Next →</button>
+        <button class="btn-neutral" id="btnPrev" onclick="prevSentence()">← Prev</button>
+        <button class="btn-neutral" onclick="resetAll()">↺ Restart</button>
+      </div>
+
+      <!-- ── Bank Panel ── -->
+      <div id="bank-panel">
+        <h3>🗂️ Extra Practice Sentences</h3>
+        <div class="bank-controls">
+          <label>Topic:</label>
+          <select id="topicSelect" onchange="resetBankTopic()">
+            <option value="technology">💻 Technology</option>
+            <option value="academic">📚 Academic / Research</option>
+            <option value="business">💼 Business / Management</option>
+            <option value="general">🌐 General Academic</option>
+          </select>
+          <button class="btn-accent" onclick="loadNextBankSentence()">🔄 Next Practice Sentence</button>
+          <span id="bankCounter"></span>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <div style="font-size:0.85rem;color:#aaa;margin-bottom:6px">🎤 What I heard:</div>
+        <div id="transcript-box">—</div>
+      </div>
+
+      <div id="status-bar" style="margin-top:12px">
+        <div class="dot" id="statusDot"></div>
+        <span id="statusText">Click "Hear Sentence" to listen, then "Start Speaking" to practice.</span>
+      </div>
+
+      <div id="no-speech-alert" class="alert alert-warn" style="display:none">
+        ⚠️ No speech detected. Make sure your microphone is enabled and speak clearly.
+      </div>
+      <div id="browser-alert" class="alert alert-warn" style="display:none">
+        ⚠️ Speech recognition is not supported in this browser. Please use <strong>Google Chrome</strong> or
+        <strong>Microsoft Edge</strong>.
+      </div>
     </div>
 
-    <div class="btn-row">
-      <button class="btn-primary"  id="btnSpeak"   onclick="speakSentence()">🔊 Hear Sentence</button>
-      <button class="btn-success"  id="btnListen"  onclick="startListening()">🎙️ Start Speaking</button>
-      <button class="btn-danger"   id="btnStop"    onclick="stopListening()" style="display:none">⏹ Stop</button>
-      <button class="btn-neutral"  id="btnNext"    onclick="nextSentence()" style="display:none">Next →</button>
-      <button class="btn-neutral"  id="btnPrev"    onclick="prevSentence()">← Prev</button>
-      <button class="btn-neutral"  onclick="resetAll()">↺ Restart</button>
+    <!-- Step 3: Feedback -->
+    <div class="card" id="feedback-section">
+      <h2>📊 Step 3 — Pronunciation Feedback</h2>
+      <div class="feedback-header" id="scoreLabel">Score: —</div>
+      <div id="score-bar">
+        <div id="score-fill" style="width:0%"></div>
+      </div>
+      <div id="feedbackContent">—</div>
     </div>
 
-    <div style="margin-top:14px">
-      <div style="font-size:0.85rem;color:#aaa;margin-bottom:6px">🎤 What I heard:</div>
-      <div id="transcript-box">—</div>
-    </div>
+  </div><!-- /container -->
 
-    <div id="status-bar" style="margin-top:12px">
-      <div class="dot" id="statusDot"></div>
-      <span id="statusText">Click "Hear Sentence" to listen, then "Start Speaking" to practice.</span>
-    </div>
+  <script>
+    // ════════════════════════════════════════════════════════
+    //  IPA Dictionary
+    // ════════════════════════════════════════════════════════
+    const ipaDict = {
+      "docker": { ipa: "/ˈdɒk.ər/", phonetic: "DOK-er", tip: "Short 'o' as in 'dock', NOT 'dark'" },
+      "compose": { ipa: "/kəmˈpəʊz/", phonetic: "kum-POHZ", tip: "Stress on second syllable" },
+      "commands": { ipa: "/kəˈmændz/", phonetic: "kuh-MANDZ", tip: "Stress on second syllable" },
+      "containers": { ipa: "/kənˈteɪ.nərz/", phonetic: "kun-TAY-nerz", tip: "Stress on TAY" },
+      "network": { ipa: "/ˈnet.wɜːk/", phonetic: "NET-wurk", tip: "Don't say 'NET-work' with a hard 'o'" },
+      "repository": { ipa: "/rɪˈpɒz.ɪ.tɔːr.i/", phonetic: "rih-POZ-ih-tor-ee", tip: "Stress on POZ; 5 syllables" },
+      "environment": { ipa: "/ɪnˈvaɪ.rən.mənt/", phonetic: "in-VY-run-munt", tip: "4 syllables is natural" },
+      "configuration": { ipa: "/kənˌfɪɡ.jʊˈreɪ.ʃən/", phonetic: "kun-fig-yuh-RAY-shun", tip: "Stress on RAY" },
+      "infrastructure": { ipa: "/ˈɪn.frəˌstrʌk.tʃər/", phonetic: "IN-fruh-struk-cher", tip: "Stress on IN" },
+      "deployment": { ipa: "/dɪˈplɔɪ.mənt/", phonetic: "dih-PLOY-munt", tip: "Stress on PLOY" },
+      "version": { ipa: "/ˈvɜː.ʃən/", phonetic: "VUR-zhun", tip: "The 's' sounds like 'zh'" },
+      "service": { ipa: "/ˈsɜː.vɪs/", phonetic: "SUR-vis", tip: "Stress on first syllable" },
+      "services": { ipa: "/ˈsɜː.vɪ.sɪz/", phonetic: "SUR-vi-siz", tip: "3 syllables" },
+      "virtual": { ipa: "/ˈvɜː.tʃu.əl/", phonetic: "VUR-choo-ul", tip: "3 syllables; 'tu' = choo" },
+      "process": { ipa: "/ˈprəʊ.ses/", phonetic: "PROH-ses", tip: "British: PROH-ses; American: PRAH-ses" },
+      "processes": { ipa: "/ˈprəʊ.ses.ɪz/", phonetic: "PROH-ses-iz", tip: "3 syllables" },
+      "algorithm": { ipa: "/ˈæl.ɡə.rɪ.ðəm/", phonetic: "AL-guh-rith-um", tip: "4 syllables; 'th' = voiced" },
+      "database": { ipa: "/ˈdeɪ.tə.beɪs/", phonetic: "DAY-tuh-bays", tip: "'data' = DAY-tuh in academic contexts" },
+      "interface": { ipa: "/ˈɪn.tə.feɪs/", phonetic: "IN-tur-fays", tip: "Stress on first syllable" },
+      "architecture": { ipa: "/ˈɑː.kɪ.tek.tʃər/", phonetic: "AR-kih-tek-cher", tip: "4 syllables" },
+      "covers": { ipa: "/ˈkʌv.ərz/", phonetic: "KUV-erz", tip: "Short 'u' as in 'cup'" },
+      "common": { ipa: "/ˈkɒm.ən/", phonetic: "KOM-un", tip: "Short 'o' as in 'hot'" },
+      "useful": { ipa: "/ˈjuːs.fəl/", phonetic: "YOOS-ful", tip: "Starts with 'y' sound" },
+      "guide": { ipa: "/ɡaɪd/", phonetic: "GYDE", tip: "Rhymes with 'side'" },
+      "analysis": { ipa: "/əˈnæl.ɪ.sɪs/", phonetic: "uh-NAL-ih-sis", tip: "Stress on NAL; 4 syllables" },
+      "research": { ipa: "/ˈriː.sɜːtʃ/", phonetic: "REE-surch", tip: "Stress varies; REE-surch or ree-SURCH" },
+      "methodology": { ipa: "/ˌmɛθ.əˈdɒl.ə.dʒi/", phonetic: "meth-uh-DOL-uh-jee", tip: "Stress on DOL; 5 syllables" },
+      "hypothesis": { ipa: "/haɪˈpɒθ.ɪ.sɪs/", phonetic: "hy-POTH-ih-sis", tip: "Stress on POTH; 4 syllables" },
+      "significant": { ipa: "/sɪɡˈnɪf.ɪ.kənt/", phonetic: "sig-NIF-ih-kunt", tip: "Stress on NIF" },
+      "implementation": { ipa: "/ˌɪm.plɪ.menˈteɪ.ʃən/", phonetic: "im-plih-men-TAY-shun", tip: "Stress on TAY; 5 syllables" },
+      "management": { ipa: "/ˈmæn.ɪdʒ.mənt/", phonetic: "MAN-ij-munt", tip: "3 syllables; stress on MAN" },
+      "information": { ipa: "/ˌɪn.fəˈmeɪ.ʃən/", phonetic: "in-fur-MAY-shun", tip: "Stress on MAY" },
+      "system": { ipa: "/ˈsɪs.təm/", phonetic: "SIS-tum", tip: "2 syllables; stress on SIS" },
+      "systems": { ipa: "/ˈsɪs.təmz/", phonetic: "SIS-tumz", tip: "2 syllables" },
+      "technology": { ipa: "/tekˈnɒl.ə.dʒi/", phonetic: "tek-NOL-uh-jee", tip: "Stress on NOL; 4 syllables" },
+      "performance": { ipa: "/pəˈfɔː.məns/", phonetic: "pur-FOR-munss", tip: "Stress on FOR" },
+      "evaluation": { ipa: "/ɪˌvæl.juˈeɪ.ʃən/", phonetic: "ih-val-yoo-AY-shun", tip: "Stress on AY; 5 syllables" },
+      "application": { ipa: "/ˌæp.lɪˈkeɪ.ʃən/", phonetic: "ap-lih-KAY-shun", tip: "Stress on KAY" },
+      "scalable": { ipa: "/ˈskeɪ.lə.bəl/", phonetic: "SKAY-luh-bul", tip: "3 syllables; stress on SKAY" },
+      "prototype": { ipa: "/ˈprəʊ.tə.taɪp/", phonetic: "PROH-tuh-typ", tip: "3 syllables; stress on PROH" },
+      "authenticate": { ipa: "/ɔːˈθen.tɪ.keɪt/", phonetic: "aw-THEN-tih-kayt", tip: "Stress on THEN; 4 syllables" },
+      "simultaneously": { ipa: "/ˌsɪm.əlˈteɪ.ni.əs.li/", phonetic: "sim-ul-TAY-nee-us-lee", tip: "Stress on TAY; 6 syllables" },
+      "paradigm": { ipa: "/ˈpær.ə.daɪm/", phonetic: "PAIR-uh-dym", tip: "Silent 'g'; rhymes with 'time'" },
+      "empirical": { ipa: "/ɪmˈpɪr.ɪ.kəl/", phonetic: "im-PIR-ih-kul", tip: "Stress on PIR; 4 syllables" },
+      "quantitative": { ipa: "/ˈkwɒn.tɪ.tə.tɪv/", phonetic: "KWON-tih-tuh-tiv", tip: "Stress on KWON; 4-5 syllables" },
+      "qualitative": { ipa: "/ˈkwɒl.ɪ.tə.tɪv/", phonetic: "KWOL-ih-tuh-tiv", tip: "Stress on KWOL; 4-5 syllables" },
+      "framework": { ipa: "/ˈfreɪm.wɜːk/", phonetic: "FRAYM-wurk", tip: "2 syllables; stress on FRAYM" },
+      "parameter": { ipa: "/pəˈræm.ɪ.tər/", phonetic: "puh-RAM-ih-ter", tip: "Stress on RAM; 4 syllables" },
+      "variables": { ipa: "/ˈveə.ri.ə.bəlz/", phonetic: "VAIR-ee-uh-bulz", tip: "4 syllables; stress on VAIR" },
+      "correlation": { ipa: "/ˌkɒr.əˈleɪ.ʃən/", phonetic: "kor-uh-LAY-shun", tip: "Stress on LAY; 4 syllables" },
+      "conclusion": { ipa: "/kənˈkluː.ʒən/", phonetic: "kun-KLOO-zhun", tip: "Stress on KLOO; 3 syllables" },
+      "objective": { ipa: "/əbˈdʒek.tɪv/", phonetic: "ub-JEK-tiv", tip: "Stress on JEK; 3 syllables" },
+      "strategic": { ipa: "/strəˈtiː.dʒɪk/", phonetic: "struh-TEE-jik", tip: "Stress on TEE; 3 syllables" },
+      "revenue": { ipa: "/ˈrev.ɪ.njuː/", phonetic: "REV-ih-nyoo", tip: "Stress on REV; 3 syllables" },
+      "entrepreneur": { ipa: "/ˌɒn.trə.prəˈnɜː/", phonetic: "on-truh-pruh-NUR", tip: "Stress on NUR; French origin" },
+      "sustainable": { ipa: "/səˈsteɪ.nə.bəl/", phonetic: "suh-STAY-nuh-bul", tip: "Stress on STAY; 4 syllables" },
+      "productivity": { ipa: "/ˌprɒd.ʌkˈtɪv.ɪ.ti/", phonetic: "prod-uk-TIV-ih-tee", tip: "Stress on TIV; 5 syllables" },
+      "communicate": { ipa: "/kəˈmjuː.nɪ.keɪt/", phonetic: "kuh-MYOO-nih-kayt", tip: "Stress on MYOO; 4 syllables" },
+      "theoretical": { ipa: "/ˌθɪə.rəˈet.ɪ.kəl/", phonetic: "thee-uh-RET-ih-kul", tip: "Stress on RET; 5 syllables" },
+      "phenomenon": { ipa: "/fɪˈnɒm.ɪ.nɒn/", phonetic: "fih-NOM-ih-non", tip: "Stress on NOM; 4 syllables" },
+      "crucial": { ipa: "/ˈkruː.ʃəl/", phonetic: "KROO-shul", tip: "2 syllables; 'ci' = sh" },
+      "efficient": { ipa: "/ɪˈfɪʃ.ənt/", phonetic: "ih-FISH-unt", tip: "Stress on FISH; 3 syllables" },
+      "integrate": { ipa: "/ˈɪn.tɪ.ɡreɪt/", phonetic: "IN-tih-grayt", tip: "3 syllables; stress on IN" },
+      "comprehensive": { ipa: "/ˌkɒm.prɪˈhen.sɪv/", phonetic: "kom-prih-HEN-siv", tip: "Stress on HEN; 4 syllables" },
+      "sufficient": { ipa: "/səˈfɪʃ.ənt/", phonetic: "suh-FISH-unt", tip: "Stress on FISH; 3 syllables" },
+      "distribution": { ipa: "/ˌdɪs.trɪˈbjuː.ʃən/", phonetic: "dis-trih-BYOO-shun", tip: "Stress on BYOO; 4 syllables" },
+      "collaboration": { ipa: "/kəˌlæb.əˈreɪ.ʃən/", phonetic: "kuh-lab-uh-RAY-shun", tip: "Stress on RAY; 5 syllables" },
+    };
 
-    <div id="no-speech-alert" class="alert alert-warn" style="display:none">
-      ⚠️ No speech detected. Make sure your microphone is enabled and speak clearly.
-    </div>
-    <div id="browser-alert" class="alert alert-warn" style="display:none">
-      ⚠️ Speech recognition is not supported in this browser. Please use <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong>.
-    </div>
-  </div>
+    // ════════════════════════════════════════════════════════
+    //  Sentence Bank  (topic → array of sentences)
+    // ════════════════════════════════════════════════════════
+    const sentenceBank = {
+      technology: [
+        "This guide covers the most common and useful docker compose commands.",
+        "Machine learning algorithms can process large datasets to identify patterns and make predictions.",
+        "The deployment of containerized applications improves scalability and reduces infrastructure costs.",
+        "Cloud computing provides on-demand access to a shared pool of configurable resources.",
+        "Cybersecurity professionals must continuously update their knowledge to address emerging threats.",
+        "Application programming interfaces allow different software systems to communicate with each other.",
+        "The configuration of the virtual environment must be completed before running the application.",
+        "Agile methodology emphasizes iterative development, collaboration, and rapid response to change.",
+        "Big data analytics involves examining large and varied data sets to uncover hidden patterns.",
+        "The repository contains all version-controlled source files and documentation for the project.",
+        "Artificial intelligence is transforming industries by automating complex decision-making processes.",
+        "Network architecture defines the physical and logical framework of a communication network.",
+        "Software testing ensures that the implementation meets all specified functional requirements.",
+        "The algorithm efficiently sorts and retrieves data from the distributed database system.",
+        "Internet of Things devices collect and transmit data to enable smart environment management.",
+      ],
+      academic: [
+        "The research methodology combines both quantitative and qualitative approaches to data collection.",
+        "A significant correlation was found between the independent and dependent variables in the study.",
+        "The hypothesis was tested using empirical evidence gathered through systematic experimentation.",
+        "This paper presents a comprehensive analysis of the phenomenon observed in previous literature.",
+        "The theoretical framework provides the conceptual basis for interpreting the research findings.",
+        "Peer review is a crucial process for maintaining the quality and integrity of academic publications.",
+        "The conclusion drawn from the data supports the initial hypothesis proposed by the researchers.",
+        "Future studies should consider additional variables that may influence the observed outcomes.",
+        "Statistical analysis revealed that the difference between the two groups was not significant.",
+        "The evaluation of existing literature reveals a substantial gap in the current body of knowledge.",
+        "Informed consent must be obtained from all participants before the study can begin.",
+        "The objective of this investigation is to examine the relationship between motivation and performance.",
+        "Replication of experimental results across different contexts strengthens the validity of findings.",
+        "A paradigm shift in educational research has led to greater emphasis on learner-centered approaches.",
+        "The phenomenon of academic burnout requires both individual and institutional strategies to address.",
+      ],
+      business: [
+        "Effective communication is essential for successful collaboration within a diverse organization.",
+        "Strategic planning helps companies allocate resources efficiently to achieve long-term objectives.",
+        "Revenue growth depends on a company's ability to innovate and respond to market demands.",
+        "Sustainable business practices can simultaneously reduce costs and improve corporate reputation.",
+        "Entrepreneurs must evaluate both the risks and opportunities before launching a new venture.",
+        "Supply chain management involves coordinating the production and distribution of goods globally.",
+        "Consumer behavior analysis provides valuable insights for developing targeted marketing strategies.",
+        "Corporate governance frameworks ensure accountability and transparency in organizational decision-making.",
+        "The productivity of remote teams depends heavily on clear communication and well-defined workflows.",
+        "Stakeholder management requires identifying, analyzing, and strategically engaging all relevant parties.",
+        "Financial performance indicators help management assess whether organizational objectives are being met.",
+        "Digital transformation is reshaping traditional business models across virtually every industry sector.",
+        "Negotiation skills are critical for managers who must navigate complex cross-cultural business environments.",
+        "Customer relationship management systems enable organizations to track and improve client satisfaction.",
+        "Leadership development programs are an investment in an organization's long-term competitive advantage.",
+      ],
+      general: [
+        "Critical thinking involves analyzing arguments carefully and evaluating the evidence presented.",
+        "Academic writing requires clarity, precision, and a well-structured presentation of ideas.",
+        "The ability to communicate complex concepts in simple language is a valuable academic skill.",
+        "Reading widely across disciplines can enhance creativity and problem-solving abilities significantly.",
+        "Time management is one of the most important skills for success in a university environment.",
+        "Collaboration between students from different cultural backgrounds enriches the learning experience.",
+        "Presenting research findings clearly and confidently is an essential skill for academic professionals.",
+        "English as a medium of instruction requires students to engage actively with technical vocabulary.",
+        "The process of peer feedback helps students develop both their writing and critical evaluation skills.",
+        "Preparation and practice are the two most effective strategies for improving public speaking ability.",
+        "Understanding the structure of an academic argument helps both in reading and in writing.",
+        "Vocabulary development in academic English requires consistent exposure and deliberate practice.",
+        "Taking organized notes during lectures improves both comprehension and long-term retention of material.",
+        "Participating in seminars and discussions builds confidence and deepens understanding of course content.",
+        "The ability to synthesize information from multiple sources is fundamental to academic research.",
+      ],
+    };
 
-  <!-- Step 3: Feedback -->
-  <div class="card" id="feedback-section">
-    <h2>📊 Step 3 — Pronunciation Feedback</h2>
-    <div class="feedback-header" id="scoreLabel">Score: —</div>
-    <div id="score-bar"><div id="score-fill" style="width:0%"></div></div>
-    <div id="feedbackContent">—</div>
-  </div>
+    // ════════════════════════════════════════════════════════
+    //  State
+    // ════════════════════════════════════════════════════════
+    let sentences = [];
+    let currentIdx = 0;
+    let synth = window.speechSynthesis;
+    let voices = [];
+    let bankIndices = {};   // topic → current index in shuffled order
+    let bankOrders = {};   // topic → shuffled index array
 
-</div>
-
-<script>
-// ─── IPA Dictionary ────────────────────────────────────────────────────────
-const ipaDict = {
-  // Tech / Docker
-  "docker":      { ipa: "/ˈdɒk.ər/",     phonetic: "DOK-er",          tip: "Short 'o' as in 'dock', NOT 'dark'" },
-  "compose":     { ipa: "/kəmˈpəʊz/",    phonetic: "kum-POHZ",        tip: "Stress on second syllable: pohz" },
-  "commands":    { ipa: "/kəˈmændz/",    phonetic: "kuh-MANDZ",       tip: "Stress on second syllable" },
-  "containers":  { ipa: "/kənˈteɪ.nərz/",phonetic: "kun-TAY-nerz",    tip: "Stress on TAY" },
-  "network":     { ipa: "/ˈnet.wɜːk/",   phonetic: "NET-wurk",        tip: "Don't say 'NET-work' with a hard 'o'" },
-  "repository":  { ipa: "/rɪˈpɒz.ɪ.tɔːr.i/", phonetic: "rih-POZ-ih-tor-ee", tip: "4 syllables, stress on POZ" },
-  "environment": { ipa: "/ɪnˈvaɪ.rən.mənt/", phonetic: "in-VY-run-munt",   tip: "Often mispronounced with 5 syllables; 4 is fine" },
-  "configuration":{ ipa: "/kənˌfɪɡ.jʊˈreɪ.ʃən/", phonetic: "kun-fig-yuh-RAY-shun", tip: "Stress on RAY" },
-  "infrastructure":{ ipa: "/ˈɪn.frəˌstrʌk.tʃər/", phonetic: "IN-fruh-struk-cher", tip: "Stress on IN" },
-  "deployment":  { ipa: "/dɪˈplɔɪ.mənt/", phonetic: "dih-PLOY-munt",  tip: "Stress on PLOY" },
-  "version":     { ipa: "/ˈvɜː.ʃən/",    phonetic: "VUR-zhun",        tip: "The 's' sounds like 'zh'" },
-  "service":     { ipa: "/ˈsɜː.vɪs/",    phonetic: "SUR-vis",         tip: "Stress on first syllable" },
-  "services":    { ipa: "/ˈsɜː.vɪ.sɪz/", phonetic: "SUR-vi-siz",      tip: "3 syllables" },
-  "virtual":     { ipa: "/ˈvɜː.tʃu.əl/", phonetic: "VUR-choo-ul",     tip: "3 syllables; 'tu' = choo" },
-  "process":     { ipa: "/ˈprəʊ.ses/",   phonetic: "PROH-ses",        tip: "British: PROH-ses; American: PRAH-ses" },
-  "processes":   { ipa: "/ˈprəʊ.ses.ɪz/",phonetic: "PROH-ses-iz",     tip: "3 syllables" },
-  "algorithm":   { ipa: "/ˈæl.ɡə.rɪ.ðəm/",phonetic: "AL-guh-rith-um", tip: "4 syllables; 'th' = voiced" },
-  "database":    { ipa: "/ˈdeɪ.tə.beɪs/",phonetic: "DAY-tuh-bays",    tip: "'data' = DAY-tuh in most academic contexts" },
-  "interface":   { ipa: "/ˈɪn.tə.feɪs/", phonetic: "IN-tur-fays",     tip: "Stress on first syllable" },
-  "architecture":{ ipa: "/ˈɑː.kɪ.tek.tʃər/", phonetic: "AR-kih-tek-cher", tip: "4 syllables" },
-  // Academic
-  "covers":      { ipa: "/ˈkʌv.ərz/",    phonetic: "KUV-erz",         tip: "Short 'u' as in 'cup'" },
-  "common":      { ipa: "/ˈkɒm.ən/",     phonetic: "KOM-un",          tip: "Short 'o' as in 'hot'" },
-  "useful":      { ipa: "/ˈjuːs.fəl/",   phonetic: "YOOS-ful",        tip: "Starts with 'y' sound, not 'oo'" },
-  "guide":       { ipa: "/ɡaɪd/",        phonetic: "GYDE",            tip: "Rhymes with 'side'" },
-  "analysis":    { ipa: "/əˈnæl.ɪ.sɪs/", phonetic: "uh-NAL-ih-sis",   tip: "Stress on NAL; 4 syllables" },
-  "research":    { ipa: "/ˈriː.sɜːtʃ/",  phonetic: "REE-surch",       tip: "Stress varies; REE-surch or ree-SURCH" },
-  "methodology": { ipa: "/ˌmɛθ.əˈdɒl.ə.dʒi/", phonetic: "meth-uh-DOL-uh-jee", tip: "Stress on DOL; 5 syllables" },
-  "hypothesis":  { ipa: "/haɪˈpɒθ.ɪ.sɪs/", phonetic: "hy-POTH-ih-sis",  tip: "Stress on POTH; 4 syllables" },
-  "significant": { ipa: "/sɪɡˈnɪf.ɪ.kənt/", phonetic: "sig-NIF-ih-kunt",  tip: "Stress on NIF" },
-  "implementation":{ ipa: "/ˌɪm.plɪ.menˈteɪ.ʃən/", phonetic: "im-plih-men-TAY-shun", tip: "Stress on TAY; 5 syllables" },
-  "management":  { ipa: "/ˈmæn.ɪdʒ.mənt/",phonetic: "MAN-ij-munt",    tip: "3 syllables; stress on MAN" },
-  "information": { ipa: "/ˌɪn.fəˈmeɪ.ʃən/", phonetic: "in-fur-MAY-shun",  tip: "Stress on MAY" },
-  "system":      { ipa: "/ˈsɪs.təm/",    phonetic: "SIS-tum",         tip: "2 syllables; stress on SIS" },
-  "systems":     { ipa: "/ˈsɪs.təmz/",   phonetic: "SIS-tumz",        tip: "2 syllables" },
-  "technology":  { ipa: "/tekˈnɒl.ə.dʒi/",phonetic: "tek-NOL-uh-jee", tip: "Stress on NOL; 4 syllables" },
-  "performance": { ipa: "/pəˈfɔː.məns/", phonetic: "pur-FOR-munss",   tip: "Stress on FOR" },
-  "evaluation":  { ipa: "/ɪˌvæl.juˈeɪ.ʃən/", phonetic: "ih-val-yoo-AY-shun", tip: "Stress on AY; 5 syllables" },
-  "application": { ipa: "/ˌæp.lɪˈkeɪ.ʃən/", phonetic: "ap-lih-KAY-shun",   tip: "Stress on KAY" },
-};
-
-// ─── State ─────────────────────────────────────────────────────────────────
-let sentences = [];
-let currentIdx = 0;
-let recognition = null;
-let synth = window.speechSynthesis;
-let voices = [];
-
-// ─── Voice Loading ──────────────────────────────────────────────────────────
-function loadVoices() {
-  voices = synth.getVoices().filter(v => v.lang.startsWith('en'));
-  const sel = document.getElementById('voiceSelect');
-  sel.innerHTML = '';
-  voices.forEach((v, i) => {
-    const opt = document.createElement('option');
-    opt.value = i;
-    opt.textContent = v.name + (v.lang ? ` (${v.lang})` : '');
-    if (v.name.toLowerCase().includes('us') || v.lang === 'en-US') opt.selected = true;
-    sel.appendChild(opt);
-  });
-}
-if (speechSynthesis.onvoiceschanged !== undefined) {
-  speechSynthesis.onvoiceschanged = loadVoices;
-}
-loadVoices();
-
-// ─── Text Loading ───────────────────────────────────────────────────────────
-function loadText() {
-  const raw = document.getElementById('inputText').value.trim();
-  if (!raw) return alert('Please enter some text first.');
-  sentences = raw.match(/[^.!?]+[.!?]*/g)
-    .map(s => s.trim())
-    .filter(s => s.length > 2);
-  if (!sentences.length) { alert('Could not parse sentences. Make sure text ends with punctuation.'); return; }
-  currentIdx = 0;
-  document.getElementById('input-card').style.display = 'none';
-  document.getElementById('practice-card').style.display = 'block';
-  document.getElementById('feedback-section').style.display = 'none';
-  showSentence();
-}
-
-function showSentence() {
-  const s = sentences[currentIdx];
-  document.getElementById('sentenceCounter').textContent =
-    `Sentence ${currentIdx + 1} of ${sentences.length}`;
-  document.getElementById('sentenceDisplay').innerHTML =
-    s.split(/(\s+)/).map(token => {
-      const w = token.replace(/[^a-zA-Z']/g,'').toLowerCase();
-      return w ? `<span class="word word-neutral" id="w_${sanitize(w)}_${currentIdx}">${token}</span>` : token;
-    }).join('');
-  document.getElementById('transcript-box').textContent = '—';
-  document.getElementById('feedback-section').style.display = 'none';
-  document.getElementById('btnNext').style.display = 'none';
-  document.getElementById('no-speech-alert').style.display = 'none';
-  setStatus('ready', `Sentence ${currentIdx + 1} loaded. Click 🔊 Hear Sentence first, then 🎙️ Start Speaking.`);
-}
-
-function sanitize(s) { return s.replace(/[^a-z]/g,''); }
-
-// ─── TTS ────────────────────────────────────────────────────────────────────
-function speakSentence() {
-  if (!sentences.length) return;
-  synth.cancel();
-  const utt = new SpeechSynthesisUtterance(sentences[currentIdx]);
-  const idx = document.getElementById('voiceSelect').value;
-  if (voices[idx]) utt.voice = voices[idx];
-  utt.rate = 0.85;
-  utt.pitch = 1;
-  utt.onstart = () => setStatus('speaking', '🔊 Speaking… Listen carefully!');
-  utt.onend   = () => setStatus('ready', '✅ Done speaking. Now click 🎙️ Start Speaking to practice!');
-  synth.speak(utt);
-}
-
-// ─── Speech Recognition ─────────────────────────────────────────────────────
-function startListening() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    document.getElementById('browser-alert').style.display = 'block';
-    return;
-  }
-  document.getElementById('no-speech-alert').style.display = 'none';
-  synth.cancel();
-
-  recognition = new SpeechRecognition();
-  recognition.lang = 'en-US';
-  recognition.interimResults = true;
-  recognition.maxAlternatives = 1;
-
-  recognition.onstart = () => {
-    setStatus('listening', '🎤 Listening… Speak the sentence now!');
-    document.getElementById('btnListen').style.display = 'none';
-    document.getElementById('btnStop').style.display  = 'inline-block';
-    document.getElementById('transcript-box').textContent = '…';
-  };
-
-  recognition.onresult = (e) => {
-    let interim = '', final = '';
-    for (let i = e.resultIndex; i < e.results.length; i++) {
-      if (e.results[i].isFinal) final += e.results[i][0].transcript;
-      else interim += e.results[i][0].transcript;
+    // ════════════════════════════════════════════════════════
+    //  Voice Loading
+    // ════════════════════════════════════════════════════════
+    function loadVoices() {
+      voices = synth.getVoices().filter(v => v.lang.startsWith('en'));
+      const sel = document.getElementById('voiceSelect');
+      sel.innerHTML = '';
+      voices.forEach((v, i) => {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = v.name + (v.lang ? ` (${v.lang})` : '');
+        if (v.name.toLowerCase().includes('us') || v.lang === 'en-US') opt.selected = true;
+        sel.appendChild(opt);
+      });
     }
-    document.getElementById('transcript-box').textContent = (final || interim) || '…';
-    if (final) { recognition.stop(); processFeedback(final); }
-  };
+    if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
 
-  recognition.onspeechend = () => recognition.stop();
-
-  recognition.onerror = (e) => {
-    if (e.error === 'no-speech') {
-      document.getElementById('no-speech-alert').style.display = 'block';
+    // ════════════════════════════════════════════════════════
+    //  Bank helpers
+    // ════════════════════════════════════════════════════════
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
     }
-    stopListening();
-  };
 
-  recognition.onend = () => {
-    document.getElementById('btnListen').style.display = 'inline-block';
-    document.getElementById('btnStop').style.display  = 'none';
-    setStatus('ready', 'Click 🔊 Hear Sentence or 🎙️ Start Speaking to try again.');
-  };
-
-  recognition.start();
-}
-
-function stopListening() {
-  if (recognition) recognition.stop();
-}
-
-// ─── Feedback ───────────────────────────────────────────────────────────────
-function normalize(s) {
-  return s.toLowerCase().replace(/[^a-z\s']/g,'').trim();
-}
-
-function processFeedback(transcript) {
-  const original = sentences[currentIdx];
-  const origWords   = normalize(original).split(/\s+/);
-  const spokenWords = normalize(transcript).split(/\s+/);
-
-  let correct = 0;
-  const missed = [];
-
-  // Simple alignment: check each original word
-  origWords.forEach(ow => {
-    if (spokenWords.includes(ow)) correct++;
-    else missed.push(ow);
-  });
-
-  const score = Math.round((correct / origWords.length) * 100);
-
-  // Colour the sentence display
-  const displayEl = document.getElementById('sentenceDisplay');
-  displayEl.innerHTML = original.split(/(\s+)/).map(token => {
-    const w = token.replace(/[^a-zA-Z']/g,'').toLowerCase();
-    if (!w) return token;
-    const cls = missed.includes(w) ? 'word-bad' : 'word-ok';
-    return `<span class="word ${cls}">${token}</span>`;
-  }).join('');
-
-  // Build IPA table for missed words
-  let ipaRows = '';
-  missed.forEach(w => {
-    const entry = ipaDict[w];
-    if (entry) {
-      ipaRows += `<tr>
-        <td><strong style="color:#ff6b6b">🔴 ${w}</strong></td>
-        <td class="ipa">${entry.ipa}</td>
-        <td class="phonetic">${entry.phonetic}</td>
-        <td class="tip">${entry.tip}</td>
-      </tr>`;
-    } else {
-      ipaRows += `<tr>
-        <td><strong style="color:#ff6b6b">🔴 ${w}</strong></td>
-        <td class="ipa">—</td>
-        <td class="phonetic">—</td>
-        <td class="tip">Practice this word slowly, syllable by syllable.</td>
-      </tr>`;
+    function initBankTopic(topic) {
+      const pool = sentenceBank[topic];
+      bankOrders[topic] = shuffle(pool.map((_, i) => i));
+      bankIndices[topic] = 0;
     }
-  });
 
-  const feedbackHTML = missed.length === 0
-    ? `<div style="color:#66d9a0;font-size:1.1rem;text-align:center;padding:20px">
-         🎉 <strong>Perfect!</strong> Every word was recognized correctly. Well done!
+    function resetBankTopic() {
+      const topic = document.getElementById('topicSelect').value;
+      initBankTopic(topic);
+      updateBankCounter();
+    }
+
+    function updateBankCounter() {
+      const topic = document.getElementById('topicSelect').value;
+      if (!bankOrders[topic]) initBankTopic(topic);
+      const used = bankIndices[topic];
+      const total = sentenceBank[topic].length;
+      document.getElementById('bankCounter').textContent = `${used} / ${total} used`;
+    }
+
+    function loadNextBankSentence() {
+      const topic = document.getElementById('topicSelect').value;
+      if (!bankOrders[topic]) initBankTopic(topic);
+
+      const order = bankOrders[topic];
+      let idx = bankIndices[topic];
+
+      if (idx >= order.length) {
+        // Reshuffled for another round
+        bankOrders[topic] = shuffle(sentenceBank[topic].map((_, i) => i));
+        bankIndices[topic] = 0;
+        idx = 0;
+        setStatus('ready', '🔁 All sentences used! Starting a new shuffled round.');
+      }
+
+      const sentence = sentenceBank[topic][order[idx]];
+      bankIndices[topic]++;
+      updateBankCounter();
+
+      // Inject as a single-sentence practice set
+      sentences = [sentence];
+      currentIdx = 0;
+      showSentence();
+      setStatus('ready', `📥 New sentence loaded from "${topicLabel(topic)}" bank. Click 🔊 Hear Sentence to begin!`);
+    }
+
+    function topicLabel(t) {
+      return { technology: 'Technology', academic: 'Academic/Research', business: 'Business/Management', general: 'General Academic' }[t] || t;
+    }
+
+    // Init all topics on load
+    Object.keys(sentenceBank).forEach(initBankTopic);
+
+    // ════════════════════════════════════════════════════════
+    //  Text Loading (from textarea)
+    // ════════════════════════════════════════════════════════
+    function loadText() {
+      const raw = document.getElementById('inputText').value.trim();
+      if (!raw) return alert('Please enter some text first.');
+      const parsed = raw.match(/[^.!?]+[.!?]*/g);
+      if (!parsed) { alert('Could not parse sentences. Make sure text ends with punctuation.'); return; }
+      sentences = parsed.map(s => s.trim()).filter(s => s.length > 2);
+      if (!sentences.length) { alert('No valid sentences found.'); return; }
+      currentIdx = 0;
+      document.getElementById('input-card').style.display = 'none';
+      document.getElementById('practice-card').style.display = 'block';
+      document.getElementById('feedback-section').style.display = 'none';
+      updateBankCounter();
+      showSentence();
+    }
+
+    // ════════════════════════════════════════════════════════
+    //  Show Sentence
+    // ════════════════════════════════════════════════════════
+    function showSentence() {
+      const s = sentences[currentIdx];
+      document.getElementById('sentenceCounter').textContent =
+        `Sentence ${currentIdx + 1} of ${sentences.length}`;
+      document.getElementById('sentenceDisplay').innerHTML =
+        s.split(/(\s+)/).map(token => {
+          const w = token.replace(/[^a-zA-Z']/g, '').toLowerCase();
+          return w ? `<span class="word word-neutral">${token}</span>` : token;
+        }).join('');
+      document.getElementById('transcript-box').textContent = '—';
+      document.getElementById('feedback-section').style.display = 'none';
+      document.getElementById('btnNext').style.display = 'none';
+      document.getElementById('no-speech-alert').style.display = 'none';
+      setStatus('ready', `Sentence ${currentIdx + 1} loaded. Click 🔊 Hear Sentence, then 🎙️ Start Speaking.`);
+    }
+
+    function sanitize(s) { return s.replace(/[^a-z]/g, ''); }
+
+    // ════════════════════════════════════════════════════════
+    //  TTS
+    // ════════════════════════════════════════════════════════
+    function speakSentence() {
+      if (!sentences.length) return;
+      synth.cancel();
+      const utt = new SpeechSynthesisUtterance(sentences[currentIdx]);
+      const idx = document.getElementById('voiceSelect').value;
+      if (voices[idx]) utt.voice = voices[idx];
+      utt.rate = 0.85;
+      utt.pitch = 1;
+      utt.onstart = () => setStatus('speaking', '🔊 Speaking… Listen carefully!');
+      utt.onend = () => setStatus('ready', '✅ Done. Now click 🎙️ Start Speaking to practice!');
+      synth.speak(utt);
+    }
+
+    // ════════════════════════════════════════════════════════
+    //  Speech Recognition 
+    // ════════════════════════════════════════════════════════
+    let recognition = null;
+    let finalReceived = false;
+    let isListening = false;
+    let isStartingRecognition = false;
+    let isStoppingRecognition = false;
+    let pendingFinalTranscript = '';
+
+    function resetRecognitionUi() {
+      document.getElementById('btnListen').style.display = 'inline-block';
+      document.getElementById('btnStop').style.display = 'none';
+    }
+
+    function initRecognition() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        document.getElementById('browser-alert').style.display = 'block';
+        return false;
+      }
+
+      // Cleanup previous instance completely to prevent Chrome instance reuse bugs
+      if (recognition) {
+        recognition.onstart = null;
+        recognition.onresult = null;
+        recognition.onerror = null;
+        recognition.onend = null;
+        try { recognition.abort(); } catch (e) {}
+      }
+
+      recognition = new SR();
+      recognition.lang = 'en-US';
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+      // 'continuous = true' prevents the microphone from auto-stopping when the user takes a slight pause. 
+      // They must explicitly click the 'Stop' button now.
+      recognition.continuous = true;
+
+      recognition.onstart = () => {
+        isStartingRecognition = false;
+        isStoppingRecognition = false;
+        isListening = true;
+        finalReceived = false;
+        pendingFinalTranscript = '';
+        setStatus('listening', '🎤 Listening… Speak the sentence! (Click Stop when finished)');
+        document.getElementById('btnListen').style.display = 'none';
+        document.getElementById('btnStop').style.display = 'inline-block';
+        document.getElementById('transcript-box').textContent = '…';
+      };
+
+      recognition.onresult = (e) => {
+        let interim = '';
+        let final = '';
+
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const transcriptPart = e.results[i][0].transcript;
+          if (e.results[i].isFinal) final += transcriptPart;
+          else interim += transcriptPart;
+        }
+
+        if (final) {
+          finalReceived = true;
+          // Accumulate the final parts of speech seamlessly
+          pendingFinalTranscript += final;
+        }
+
+        const displayTranscript = (pendingFinalTranscript + ' ' + interim).trim();
+        document.getElementById('transcript-box').textContent = displayTranscript || '…';
+      };
+
+      recognition.onerror = (e) => {
+        isStartingRecognition = false;
+        if (e.error === 'no-speech') {
+          document.getElementById('no-speech-alert').style.display = 'block';
+        } else if (e.error === 'aborted') {
+          // Silent cleanup — happens intentionally during controlled aborts.
+        } else if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+          setStatus('ready', '⚠️ Microphone blocked. Please allow access in your browser settings and reload the page.');
+        } else {
+          setStatus('ready', `⚠️ Speech recognition error: ${e.error}. Please try again.`);
+        }
+      };
+
+      recognition.onend = () => {
+        const transcriptToProcess = pendingFinalTranscript.trim();
+        const hadFinalTranscript = finalReceived && !!transcriptToProcess;
+
+        isListening = false;
+        isStartingRecognition = false;
+        isStoppingRecognition = false;
+        resetRecognitionUi();
+
+        pendingFinalTranscript = '';
+        finalReceived = false;
+
+        if (hadFinalTranscript) {
+          processFeedback(transcriptToProcess);
+          setStatus('ready', '✅ Done. Review your feedback, then continue practicing.');
+        } else {
+          setStatus('ready', 'Click 🔊 Hear Sentence or 🎙️ Start Speaking to try again.');
+        }
+      };
+
+      return true;
+    }
+
+    function startListening() {
+      document.getElementById('no-speech-alert').style.display = 'none';
+      synth.cancel();
+
+      if (isListening || isStartingRecognition || isStoppingRecognition) {
+        return;
+      }
+
+      // Re-create the recognition instance every single time to ensure a flawless start
+      if (!initRecognition()) return;
+
+      isStartingRecognition = true;
+
+      try {
+        recognition.start();
+      } catch (err) {
+        isStartingRecognition = false;
+        setStatus('ready', '⚠️ Could not start microphone. Please try again.');
+      }
+    }
+
+    function stopListening() {
+      if (recognition && isListening && !isStoppingRecognition) {
+        isStoppingRecognition = true;
+        setStatus('ready', '✅ Speech captured. Finishing recognition…');
+        try { recognition.stop(); } catch (err) { }
+      }
+    }
+
+    // ════════════════════════════════════════════════════════
+    //  Feedback
+    // ════════════════════════════════════════════════════════
+    function normalize(s) { return s.toLowerCase().replace(/[^a-z\s']/g, '').trim(); }
+
+    function processFeedback(transcript) {
+      const original = sentences[currentIdx];
+      const origWords = normalize(original).split(/\s+/);
+      const spokenWords = normalize(transcript).split(/\s+/);
+
+      let correct = 0;
+      const missed = [];
+
+      origWords.forEach(ow => {
+        if (spokenWords.includes(ow)) correct++;
+        else missed.push(ow);
+      });
+
+      const score = Math.round((correct / origWords.length) * 100);
+
+      // Colour words in display
+      document.getElementById('sentenceDisplay').innerHTML =
+        original.split(/(\s+)/).map(token => {
+          const w = token.replace(/[^a-zA-Z']/g, '').toLowerCase();
+          if (!w) return token;
+          const cls = missed.includes(w) ? 'word-bad' : 'word-ok';
+          return `<span class="word ${cls}">${token}</span>`;
+        }).join('');
+
+      // IPA table
+      let ipaRows = '';
+      missed.forEach(w => {
+        const e = ipaDict[w];
+        ipaRows += e
+          ? `<tr><td><strong style="color:#ff6b6b">🔴 ${w}</strong></td>
+             <td class="ipa">${e.ipa}</td>
+             <td class="phonetic">${e.phonetic}</td>
+             <td class="tip">${e.tip}</td></tr>`
+          : `<tr><td><strong style="color:#ff6b6b">🔴 ${w}</strong></td>
+             <td class="ipa">—</td><td class="phonetic">—</td>
+             <td class="tip">Practice this word slowly, syllable by syllable.</td></tr>`;
+      });
+
+      const feedbackHTML = missed.length === 0
+        ? `<div style="color:#66d9a0;font-size:1.1rem;text-align:center;padding:20px">
+         🎉 <strong>Perfect!</strong> Every word was recognised correctly. Well done!
        </div>`
-    : `<table class="ipa-table">
-         <thead><tr>
-           <th>🔴 Word</th><th>IPA</th><th>Say It Like…</th><th>Tip</th>
-         </tr></thead>
+        : `<table class="ipa-table">
+         <thead><tr><th>🔴 Word</th><th>IPA</th><th>Say It Like…</th><th>Tip</th></tr></thead>
          <tbody>${ipaRows}</tbody>
        </table>`;
 
-  // Emoji summary
-  const emoji = score >= 90 ? '🌟 Excellent!' : score >= 70 ? '👍 Good effort!' : '💪 Keep practicing!';
+      const emoji = score >= 90 ? '🌟 Excellent!' : score >= 70 ? '👍 Good effort!' : '💪 Keep practicing!';
+      document.getElementById('scoreLabel').textContent = `Score: ${score}% — ${emoji}`;
+      document.getElementById('score-fill').style.width = score + '%';
+      document.getElementById('feedbackContent').innerHTML = feedbackHTML;
+      document.getElementById('feedback-section').style.display = 'block';
+      document.getElementById('feedback-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-  document.getElementById('scoreLabel').textContent = `Score: ${score}% — ${emoji}`;
-  document.getElementById('score-fill').style.width = score + '%';
-  document.getElementById('feedbackContent').innerHTML = feedbackHTML;
-  document.getElementById('feedback-section').style.display = 'block';
-  document.getElementById('feedback-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (currentIdx < sentences.length - 1) {
+        document.getElementById('btnNext').style.display = 'inline-block';
+      } else {
+        document.getElementById('btnNext').style.display = 'none';
+        setStatus('ready', '✅ Sentence done! Click 🔄 Next Practice Sentence for more, or ↺ Restart.');
+      }
+    }
 
-  // Show Next button if not last sentence
-  if (currentIdx < sentences.length - 1) {
-    document.getElementById('btnNext').style.display = 'inline-block';
-  } else {
-    document.getElementById('btnNext').style.display = 'none';
-    setStatus('ready', '🎓 You have completed all sentences! Click ↺ Restart to practice again.');
-  }
-}
+    // ════════════════════════════════════════════════════════
+    //  Navigation
+    // ════════════════════════════════════════════════════════
+    function resetRecognitionSession() {
+      pendingFinalTranscript = '';
+      finalReceived = false;
+      isStartingRecognition = false;
+      isStoppingRecognition = false;
+      if (recognition) {
+        recognition.onstart = null;
+        recognition.onresult = null;
+        recognition.onerror = null;
+        recognition.onend = null;
+        try { recognition.abort(); } catch (err) { }
+      }
+      isListening = false;
+      resetRecognitionUi();
+      document.getElementById('no-speech-alert').style.display = 'none';
+      document.getElementById('transcript-box').textContent = '—';
+    }
 
-// ─── Navigation ─────────────────────────────────────────────────────────────
-function nextSentence() {
-  if (currentIdx < sentences.length - 1) { currentIdx++; showSentence(); }
-}
-function prevSentence() {
-  if (currentIdx > 0) { currentIdx--; showSentence(); }
-}
-function resetAll() {
-  synth.cancel();
-  if (recognition) recognition.stop();
-  currentIdx = 0;
-  showSentence();
-}
-function clearAll() {
-  synth.cancel();
-  sentences = [];
-  document.getElementById('input-card').style.display = 'block';
-  document.getElementById('practice-card').style.display = 'none';
-  document.getElementById('feedback-section').style.display = 'none';
-}
+    function nextSentence() {
+      if (currentIdx < sentences.length - 1) {
+        resetRecognitionSession();
+        currentIdx++;
+        showSentence();
+      }
+    }
 
-// ─── Status ──────────────────────────────────────────────────────────────────
-function setStatus(state, msg) {
-  const dot  = document.getElementById('statusDot');
-  const text = document.getElementById('statusText');
-  dot.className = 'dot ' + state;
-  text.textContent = msg;
-}
-</script>
+    function prevSentence() {
+      if (currentIdx > 0) {
+        resetRecognitionSession();
+        currentIdx--;
+        showSentence();
+      }
+    }
+
+    function resetAll() {
+      synth.cancel();
+      resetRecognitionSession();
+      currentIdx = 0;
+      showSentence();
+    }
+
+    function clearAll() {
+      synth.cancel();
+      resetRecognitionSession();
+      sentences = [];
+      document.getElementById('input-card').style.display = 'block';
+      document.getElementById('practice-card').style.display = 'none';
+      document.getElementById('feedback-section').style.display = 'none';
+    }
+
+    // ════════════════════════════════════════════════════════
+    //  Status
+    // ════════════════════════════════════════════════════════
+    function setStatus(state, msg) {
+      document.getElementById('statusDot').className = 'dot ' + state;
+      document.getElementById('statusText').textContent = msg;
+    }
+  </script>
 </body>
+
 </html>
